@@ -1,0 +1,90 @@
+<script>
+
+    class Funcionario {
+        #nome;
+        #matricula;
+        #salario;
+
+        constructor(nome, matricula, salario) {
+            this.nome = nome;
+            this.matricula = matricula;
+            this.salario = salario;
+        }
+
+        get nome() {
+            return this.#nome;
+        }
+        get matricula() {
+            return this.matricula;
+        }
+        get salario() {
+            return this.#salario;
+        }
+
+        set nome(valor) {
+            if (typeof valor !== "string" || valor.trim() === "") {
+                throw "O nome deve ser um texto não vazio";
+            }
+            this.#nome = valor.trim();
+        }
+        set matricula(valor) {
+            if (typeof valor !== "number" || valor <= 0) {
+                throw "O matricula deve ser um numero maior que zero";
+            }
+            this.#matricula = valor;
+        }
+        set salario(valor) {
+            if (typeof valor !== "string" || valor.trim() === "") {
+                throw "O salario deve ser um texto não vazio";
+            }
+            this.#salario = valor;
+        }
+
+        exibirDados() {
+            return `Nome: ${this.#nome} | Matricula: ${this.#matricula} | Salário: ${this.#salario}`;
+        }
+
+    }
+
+    class Professor extends Funcionario {
+        #disciplina;
+        #cargaHoraria;
+
+        constructor(nome, matricula, salario, disciplina, cargaHoraria) {
+            super(nome, matricula, salario)
+            this.disciplina = disciplina;
+            this.cargaHoraria = cargaHoraria;
+        }
+
+        get disciplina() {
+            return this.#disciplina;
+        }
+        get cargaHoraria() {
+            return this.#cargaHoraria;
+        }
+
+        set disciplina(valor) {
+            if (typeof valor !== "string" || valor.trim() === "") {
+                throw "O disciplina deve ser um texto não vazio";
+            }
+            this.#disciplina = valor.trim();
+        }
+        set cargaHoraria(valor) {
+            if (typeof valor !== "number" || valor <= 0) {
+                throw "O cargaHoraria deve ser um numero maior que zero";
+            }
+            this.#cargaHoraria = valor;
+        }
+
+        exibirDados() {
+            return `${super.exibirDados()} | Disciplina: ${this.#disciplina} | Carga Horária: ${this.#cargaHoraria}`;
+        }
+    }
+
+    const funcionario = new Funcionario("Lucas", 12, "1200 reais");
+    const professor = new Professor("Momberg", 24, "600 reais", "História", 200);
+
+    console.log(funcionario.exibirDados());
+    console.log(professor.exibirDados());
+
+</script>
